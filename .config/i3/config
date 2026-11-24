@@ -40,18 +40,20 @@ set $ws1 "1:Web"
 set $ws2 "2:Term"
 set $ws3 "3:Emacs"
 set $ws4 "4:Chat"
-set $ws5 "5:Etc"
-set $ws6 "6"
+set $ws5 "5:Mail"
+set $ws6 "6:Etc"
 set $ws7 "7"
 set $ws8 "8"
 set $ws9 "9"
 set $ws10 "10"
 
 # Verify classes with: xprop WM_CLASS
-assign [class="(?i)brave-browser"]    $ws1
-assign [class="(?i)Emacs"]      $ws3
-assign [class="(?i)mattermost-desktop"] $ws4
-assign [class="(?i)ardour"]     $ws5
+assign [class="(?i)brave-browser"]       $ws1
+assign [class="(?i)kitty"]               $ws2
+assign [class="(?i)emacs"]               $ws3
+assign [class="(?i)mattermost-desktop"]  $ws4
+assign [class="(?i)eu.betterbird.Betterbird"] $ws5
+assign [class="(?i)ardour"]              $ws6
 
 for_window [class="(?i)ardour" window_role="(?i)pop-up|dialog"] floating enable
 for_window [class="(?i)pavucontrol"] floating enable
@@ -82,6 +84,7 @@ bindsym $mod+Shift+0 move container to workspace number $ws10
 bindsym $mod+Return exec kitty
 bindsym $mod+b exec /opt/brave-bin/brave-browser
 bindsym $mod+e exec emacsclient -c
+bindsym $mod+Shift+m exec betterbird
 bindsym $mod+u exec ardour9
 bindsym $mod+Shift+t exec thunar
 
@@ -203,9 +206,11 @@ bar {
 # assign rules above; kitty is launched from inside Term, since assigning
 # every kitty window would also catch $mod+Return terminals.
 exec --no-startup-id /opt/brave-bin/brave-browser
-exec --no-startup-id i3-msg 'workspace number 2; exec /usr/bin/kitty'
+# exec --no-startup-id i3-msg 'workspace number 2; exec /usr/bin/kitty'
+exec --no-startup-id /usr/bin/kitty
 exec --no-startup-id /usr/bin/emacsclient -c
 exec --no-startup-id /usr/bin/mattermost-desktop
+exec --no-startup-id /usrbin/evolution
 
 exec --no-startup-id nm-applet
 exec --no-startup-id blueman-applet
