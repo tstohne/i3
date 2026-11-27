@@ -2,6 +2,7 @@
 # X11, Swedish keyboard, Zenburn theme, SauceCodePro Nerd Font
 
 set $mod Mod4
+set $lock ~/.config/i3/lock.sh
 
 font pango:FiraCode Nerd Font Medium 11
 
@@ -149,11 +150,11 @@ bindsym $mod+Print exec --no-startup-id scrot -s ~/Bilder/%Y-%m-%d_%H%M%S.png
 # --- Session ---------------------------------------------------------------
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r restart
-bindsym $mod+Shift+x exec i3lock
+bindsym $mod+Shift+x exec --no-startup-id $lock
 
 bindsym $mod+Shift+e mode "system"
 mode "system" {
-    bindsym l exec --no-startup-id i3lock, mode "default"
+    bindsym l exec --no-startup-id $lock, mode "default"
     bindsym e exec --no-startup-id i3-msg exit
     bindsym s exec --no-startup-id systemctl suspend, mode "default"
     bindsym r exec --no-startup-id systemctl reboot
@@ -210,10 +211,14 @@ exec --no-startup-id /opt/brave-bin/brave-browser
 exec --no-startup-id /usr/bin/kitty
 exec --no-startup-id /usr/bin/emacsclient -c
 exec --no-startup-id /usr/bin/mattermost-desktop
-exec --no-startup-id /usrbin/evolution
+exec --no-startup-id /usr/bin/betterbird
 
 exec --no-startup-id nm-applet
 exec --no-startup-id blueman-applet
 exec --no-startup-id picom --backend glx --vsync --no-fading-openclose --config ~/.config/picom/picom.conf -b
 exec --no-startup-id autotiling
 exec --no-startup-id dunst
+
+# Lock on suspend/lid close and after 10 min idle (screen dims 5 s before)
+exec --no-startup-id xss-lock --transfer-sleep-lock -- $lock
+exec --no-startup-id xset s 600 5
